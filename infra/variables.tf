@@ -7,7 +7,7 @@ variable "region" {
 variable "project" {
   description = "Name prefix for resources and the Project cost tag."
   type        = string
-  default     = "task-manager"
+  default     = "taskforge"
 }
 
 variable "vpc_cidr" {

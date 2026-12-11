@@ -23,7 +23,7 @@ provider "aws" {
   # Lets you filter the bill by Project in Cost Explorer.
   default_tags {
     tags = {
-      Project   = "task-manager"
+      Project   = "taskforge"
       ManagedBy = "terraform"
       Stack     = "bootstrap"
     }
@@ -35,7 +35,7 @@ provider "aws" {
 data "aws_caller_identity" "current" {}
 
 resource "aws_s3_bucket" "tfstate" {
-  bucket = "task-manager-tfstate-${data.aws_caller_identity.current.account_id}"
+  bucket = "taskforge-tfstate-${data.aws_caller_identity.current.account_id}"
 
   # Losing this bucket means Terraform forgets everything it built.
   # prevent_destroy makes `terraform destroy` refuse to delete it.

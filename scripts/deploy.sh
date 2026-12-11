@@ -7,7 +7,7 @@ NEW="${1:-$(git -C "$ROOT" rev-parse --short HEAD)}"
 # version it tried to deploy, so trusting it would re-ship the broken one right here.
 running_tag() {
   aws ecs describe-task-definition --query 'taskDefinition.containerDefinitions[0].image' --output text --task-definition \
-    "$(aws ecs describe-services --cluster task-manager --services "$1" --query 'services[0].taskDefinition' --output text)" | sed 's/.*://'
+    "$(aws ecs describe-services --cluster "$PROJECT" --services "$1" --query 'services[0].taskDefinition' --output text)" | sed 's/.*://'
 }
 OLD="$(running_tag server)"
 

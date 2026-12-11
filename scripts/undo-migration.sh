@@ -9,7 +9,7 @@
 source "$(dirname "$0")/common.sh"
 BAD="$1"
 LIVE="$(aws ecs describe-task-definition --query 'taskDefinition.containerDefinitions[0].image' --output text --task-definition \
-  "$(aws ecs describe-services --cluster task-manager --services server --query 'services[0].taskDefinition' --output text)" | sed 's/.*://')"
+  "$(aws ecs describe-services --cluster "$PROJECT" --services server --query 'services[0].taskDefinition' --output text)" | sed 's/.*://')"
 
 say "Undoing the last migration from $BAD (services stay on $LIVE)"
 tf apply -auto-approve -input=false -var "image_tag=$LIVE" -var "migrate_image_tag=$BAD" | grep -E "^Apply|Error"

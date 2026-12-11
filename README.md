@@ -1,4 +1,4 @@
-# Task Manager on AWS
+# TaskForge
 
 A small task app (React, Express, MySQL) running on **ECS Fargate, RDS and API Gateway**, built entirely with Terraform. The app is simple on purpose. The project is about what's around it: networking, deploys, secrets, monitoring, and **what happens when things break**.
 
@@ -46,14 +46,14 @@ You need an AWS account, Terraform 1.11+, Docker, Node 22 and `jq`.
 
 ```bash
 terraform -chdir=infra/bootstrap init && terraform -chdir=infra/bootstrap apply  # once: the state bucket
-terraform -chdir=infra init
+terraform -chdir=infra init -backend-config="bucket=$(terraform -chdir=infra/bootstrap output -raw state_bucket)"
 scripts/up.sh          # create everything
 scripts/smoke-test.sh  # does it work, and is anything exposed?
 scripts/deploy.sh      # ship the current commit
 scripts/down.sh        # delete everything, then check that nothing is left
 ```
 
-After the first command, put the bucket name it prints into [infra/versions.tf](infra/versions.tf).
+Everything is named `taskforge-*`. The recorded logs and screenshots show the earlier name, `task-manager`.
 
 **Locally**, without AWS: `docker compose -f app/compose.yml up --build`, then open http://localhost:8080.
 

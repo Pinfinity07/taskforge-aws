@@ -2,6 +2,8 @@
 
 The environment is deleted after each session, so this is the record. Times are IST, 11 December 2026.
 
+Before publishing I changed two things here: the AWS account ID is replaced with `111122223333`, and the project has been renamed from `task-manager` to `taskforge`, which is the name these recordings still show. Versions like `bd93384` are the commit IDs at recording time. Masking the account ID rewrote the history, so they no longer match the commits here.
+
 ## Screenshots
 | | |
 |---|---|

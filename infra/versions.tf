@@ -17,9 +17,9 @@ terraform {
 
   # Where this stack's state lives: the bucket made by infra/bootstrap.
   # Backend blocks are read before anything else, so they can't use variables.
-  # That's why the bucket name is written out in full here.
+  # The bucket name includes the account ID, so it's passed in at init instead:
+  #   terraform init -backend-config="bucket=$(terraform -chdir=bootstrap output -raw state_bucket)"
   backend "s3" {
-    bucket       = "task-manager-tfstate-111122223333"
     key          = "main/terraform.tfstate" # path of the state file inside the bucket
     region       = "ap-south-1"
     encrypt      = true

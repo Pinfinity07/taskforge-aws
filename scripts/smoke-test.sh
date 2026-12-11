@@ -42,8 +42,8 @@ printf '\n## What can the internet reach? (everything here should be closed)\n'
 echo "The load balancer resolves to: $(dig +short "$ALB" | paste -sd' ' -)"
 port "load balancer" "$ALB" 80
 if nc -z -G 5 "$DB" 3306 >/dev/null 2>&1; then echo "OPEN    database"; else echo "closed  database ($DB:3306)"; fi
-TASKS="$(aws ecs list-tasks --cluster task-manager --query taskArns --output text)"
-for ENI in $(aws ecs describe-tasks --cluster task-manager --tasks $TASKS --query "tasks[].attachments[].details[?name=='networkInterfaceId'][].value" --output text); do
+TASKS="$(aws ecs list-tasks --cluster "$PROJECT" --query taskArns --output text)"
+for ENI in $(aws ecs describe-tasks --cluster "$PROJECT" --tasks $TASKS --query "tasks[].attachments[].details[?name=='networkInterfaceId'][].value" --output text); do
   IP="$(aws ec2 describe-network-interfaces --network-interface-ids "$ENI" --query 'NetworkInterfaces[0].Association.PublicIp' --output text)"
   port "container, nginx port" "$IP" 80
   port "container, API port" "$IP" 5003

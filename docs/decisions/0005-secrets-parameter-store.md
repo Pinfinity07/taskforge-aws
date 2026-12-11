@@ -3,7 +3,7 @@
 **Status:** accepted
 
 ## Decision
-App config and the app DB user's password live in **SSM Parameter Store** (SecureString, AWS-managed KMS key). They're injected into containers through the ECS task definition's `secrets` block. The task *execution* role gets `ssm:GetParameters` on `/task-manager/*` only.
+App config and the app DB user's password live in **SSM Parameter Store** (SecureString, AWS-managed KMS key). They're injected into containers through the ECS task definition's `secrets` block. The task *execution* role gets `ssm:GetParameters` on `/taskforge/*` only.
 
 The **RDS master password** is the exception. It uses `manage_master_user_password = true`, so RDS generates it, stores it in Secrets Manager and rotates it. That way Terraform never sees it, and it never lands in state.
 

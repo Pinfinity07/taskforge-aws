@@ -116,7 +116,7 @@ function App() {
   return (
     <main className="app">
       <header className="header">
-        <h1>Task Manager</h1>
+        <h1>TaskForge</h1>
         {tasks?.length > 0 && (
           <p className="summary">
             {openCount} open · {doneCount} done
