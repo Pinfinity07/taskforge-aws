@@ -6,7 +6,7 @@
 
 resource "aws_security_group" "vpc_link" {
   name        = "${var.project}-vpc-link"
-  description = "API Gateway's way into the VPC: may only reach the ALB"
+  description = "API Gateway VPC link: may only reach the ALB"
   vpc_id      = aws_vpc.main.id
 }
 

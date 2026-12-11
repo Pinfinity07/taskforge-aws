@@ -48,7 +48,7 @@ resource "aws_security_group" "db" {
 
 resource "aws_vpc_security_group_ingress_rule" "alb_from_vpc_link" {
   security_group_id            = aws_security_group.alb.id
-  description                  = "HTTP from API Gateway's VPC link only"
+  description                  = "HTTP from the API Gateway VPC link only"
   referenced_security_group_id = aws_security_group.vpc_link.id
   ip_protocol                  = "tcp"
   from_port                    = 80
