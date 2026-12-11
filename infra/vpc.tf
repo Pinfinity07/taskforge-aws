@@ -3,9 +3,9 @@
 #
 #   VPC 10.0.0.0/16
 #   ├── public  10.0.0.0/24  (AZ a)  ─┐  route 0.0.0.0/0 → internet gateway
-#   ├── public  10.0.1.0/24  (AZ b)  ─┘  ALB + ECS tasks live here
+#   ├── public  10.0.1.0/24  (AZ b)  ─┘  ECS tasks live here
 #   ├── private 10.0.10.0/24 (AZ a)  ─┐  no route to the internet at all
-#   └── private 10.0.11.0/24 (AZ b)  ─┘  RDS lives here
+#   └── private 10.0.11.0/24 (AZ b)  ─┘  RDS and the internal ALB live here
 
 # Ask AWS which availability zones this region has, instead of hardcoding names.
 data "aws_availability_zones" "available" {

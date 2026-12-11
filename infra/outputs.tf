@@ -1,9 +1,9 @@
 output "url" {
-  value = "https://${aws_cloudfront_distribution.main.domain_name}"
+  value = aws_apigatewayv2_api.main.api_endpoint
 }
 
 output "alb_dns" {
-  description = "Not reachable directly: its security group only allows CloudFront."
+  description = "Not reachable from the internet: the load balancer is internal."
   value       = aws_lb.main.dns_name
 }
 

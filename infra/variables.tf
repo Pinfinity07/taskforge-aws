@@ -17,9 +17,9 @@ variable "vpc_cidr" {
 }
 
 variable "db_backup_retention_days" {
-  description = "Days of automated RDS backups. Some free-plan accounts cap this; lower it if apply rejects the value."
+  description = "Days of automated RDS backups. An AWS free-plan account rejects anything above 1. Use 7+ on a paid account."
   type        = number
-  default     = 7
+  default     = 1
 }
 
 variable "image_tag" {

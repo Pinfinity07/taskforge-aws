@@ -5,8 +5,8 @@
 # route), so the app in a public subnet can reach the DB in a private one. The DB's
 # security group is what limits that to the API server only.
 #
-#   internet ──443──▶ CloudFront ──80──▶ alb ──80──▶ client
-#                                           └─5003─▶ server ──3306──▶ db
+#   internet ──443──▶ API Gateway ──vpc link──▶ alb ──80──▶ client
+#                                                  └─5003─▶ server ──3306──▶ db
 #
 # Rules reference other security groups, not IP addresses: "allow from anything
 # wearing the alb security group". That keeps working as tasks get new IPs.
@@ -46,19 +46,13 @@ resource "aws_security_group" "db" {
 
 # ---------- ALB ----------
 
-# The list of IP ranges CloudFront uses to reach origins, maintained by AWS.
-# HTTPS ends at CloudFront, so nobody should be able to skip it and hit the ALB directly.
-data "aws_ec2_managed_prefix_list" "cloudfront" {
-  name = "com.amazonaws.global.cloudfront.origin-facing"
-}
-
-resource "aws_vpc_security_group_ingress_rule" "alb_from_cloudfront" {
-  security_group_id = aws_security_group.alb.id
-  description       = "HTTP from CloudFront only"
-  prefix_list_id    = data.aws_ec2_managed_prefix_list.cloudfront.id
-  ip_protocol       = "tcp"
-  from_port         = 80
-  to_port           = 80
+resource "aws_vpc_security_group_ingress_rule" "alb_from_vpc_link" {
+  security_group_id            = aws_security_group.alb.id
+  description                  = "HTTP from API Gateway's VPC link only"
+  referenced_security_group_id = aws_security_group.vpc_link.id
+  ip_protocol                  = "tcp"
+  from_port                    = 80
+  to_port                      = 80
 }
 
 resource "aws_vpc_security_group_egress_rule" "alb_to_client" {

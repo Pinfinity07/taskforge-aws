@@ -2,7 +2,8 @@ resource "aws_lb" "main" {
   name                       = var.project
   load_balancer_type         = "application"
   security_groups            = [aws_security_group.alb.id]
-  subnets                    = [for s in aws_subnet.public : s.id]
+  internal                   = true # no public address; API Gateway reaches it over the VPC link
+  subnets                    = [for s in aws_subnet.private : s.id]
   drop_invalid_header_fields = true
 }
 
