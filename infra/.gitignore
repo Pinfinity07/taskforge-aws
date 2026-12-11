@@ -1,0 +1,17 @@
+# Provider plugins Terraform downloads on `init` (large, rebuilt any time)
+.terraform/
+
+# State files: may contain secrets and real resource IDs. Never commit them.
+*.tfstate
+*.tfstate.*
+
+# Saved plans and local variable values
+*.tfplan
+*.tfvars
+!example.tfvars
+
+# Crash logs
+crash.log
+
+# NOTE: .terraform.lock.hcl IS committed. It pins exact provider versions,
+# like package-lock.json does for npm.
