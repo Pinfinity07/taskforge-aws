@@ -1,0 +1,15 @@
+
+==> Migrating with bd93384 (services stay on bd93384)  (18:47:36)
+Apply complete! Resources: 2 added, 2 changed, 2 destroyed.
+
+==> Running migration task: npm run db:setup  (18:50:06)
+> server@1.0.0 db:setup
+> node scripts/create-app-user.js && knex migrate:latest
+Database user "task_app" is ready (SELECT, INSERT, UPDATE, DELETE only)
+Using environment: production
+Error: The migration directory is corrupt, the following files are missing: 20261211120000_rename_completed_to_is_done.js
+    at validateMigrationList (/app/node_modules/knex/lib/migrations/migrate/Migrator.js:733:11)
+    at Migrator.latest (/app/node_modules/knex/lib/migrations/migrate/Migrator.js:69:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Command.<anonymous> (/app/node_modules/knex/bin/cli.js:268:32)
+Migration FAILED (exit code 1): Essential container in task exited

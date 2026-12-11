@@ -1,0 +1,7 @@
+reboot requested 18:59:22
+rebooting
+(eval):wait:3: pid 24366 is not a child of this shell
+probe ended 18:59:24
+rebooting	pending-reboot
+API containers (started at):
+2026-12-11T18:48:43.926000+05:30	RUNNING

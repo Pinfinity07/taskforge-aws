@@ -1,0 +1,191 @@
+
+==> Pushing images tagged bd93384  (18:32:20)
+111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server:bd93384
+111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:bd93384
+
+==> Migrating with bd93384 (services stay on 279e8fa)  (18:32:31)
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+==> Running migration task: npm run db:setup  (18:32:42)
+> server@1.0.0 db:setup
+> node scripts/create-app-user.js && knex migrate:latest
+Database user "task_app" is ready (SELECT, INSERT, UPDATE, DELETE only)
+Using environment: production
+Already up to date
+Migration finished
+
+==> Rolling out bd93384  (18:33:44)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 1s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_ecs_service.client will be updated in-place
+  ~ resource "aws_ecs_service" "client" {
+        id                                 = "arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client"
+        name                               = "client"
+        tags                               = {}
+      ~ task_definition                    = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client:2" -> (known after apply)
+        # (18 unchanged attributes hidden)
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # aws_ecs_service.server will be updated in-place
+  ~ resource "aws_ecs_service" "server" {
+        id                                 = "arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server"
+        name                               = "server"
+        tags                               = {}
+      ~ task_definition                    = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:1" -> (known after apply)
+        # (18 unchanged attributes hidden)
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # aws_ecs_task_definition.client must be replaced
+-/+ resource "aws_ecs_task_definition" "client" {
+      ~ arn                      = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client:2" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  - environment      = []
+                  ~ image            = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:279e8fa" -> "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:bd93384"
+                  - mountPoints      = []
+                    name             = "client"
+                  ~ portMappings     = [
+                      ~ {
+                          - hostPort      = 80
+                            # (2 unchanged attributes hidden)
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                    # (2 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "task-manager-client" -> (known after apply)
+      ~ revision                 = 2 -> (known after apply)
+      - tags                     = {} -> null
+        # (13 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_ecs_task_definition.server must be replaced
+-/+ resource "aws_ecs_task_definition" "server" {
+      ~ arn                      = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:1" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  ~ environment      = [
+                      ~ {
+                            name  = "APP_VERSION"
+                          ~ value = "279e8fa" -> "bd93384"
+                        },
+                        {
+                            name  = "DB_HOST"
+                            value = "task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+                        },
+                        # (6 unchanged elements hidden)
+                    ]
+                  ~ image            = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server:279e8fa" -> "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server:bd93384"
+                  - mountPoints      = []
+                    name             = "server"
+                  ~ portMappings     = [
+                      ~ {
+                          - hostPort      = 5003
+                            # (2 unchanged attributes hidden)
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                    # (4 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "task-manager-server" -> (known after apply)
+      ~ revision                 = 1 -> (known after apply)
+      - tags                     = {} -> null
+        # (13 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+Plan: 2 to add, 2 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ image_tag   = "279e8fa" -> "bd93384"
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+aws_ecs_task_definition.server: Destroying... [id=task-manager-server]
+aws_ecs_task_definition.client: Destroying... [id=task-manager-client]
+aws_ecs_task_definition.server: Destruction complete after 0s
+aws_ecs_task_definition.server: Creating...
+aws_ecs_task_definition.client: Destruction complete after 0s
+aws_ecs_task_definition.client: Creating...
+aws_ecs_task_definition.server: Creation complete after 1s [id=task-manager-server]
+aws_ecs_service.server: Modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server]
+aws_ecs_task_definition.client: Creation complete after 1s [id=task-manager-client]
+aws_ecs_service.client: Modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 00m10s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m10s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 00m20s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m20s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 00m30s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m30s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 00m40s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m40s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 00m50s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m50s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m00s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m00s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m10s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m10s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m20s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m20s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m30s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m30s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m40s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m40s elapsed]
+aws_ecs_service.server: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server, 01m50s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m50s elapsed]
+aws_ecs_service.server: Modifications complete after 1m57s [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server]
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 02m00s elapsed]
+aws_ecs_service.client: Modifications complete after 2m8s [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+
+Apply complete! Resources: 2 added, 2 changed, 2 destroyed.
+
+Outputs:
+
+alb_dns = "internal-task-manager-2131201970.ap-south-1.elb.amazonaws.com"
+db_endpoint = "task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server"
+}
+image_tag = "bd93384"
+migrate = {
+  "cluster" = "task-manager"
+  "log_group" = "/ecs/task-manager/migrate"
+  "security_group" = "sg-042e70e9224d94270"
+  "subnets" = "subnet-046c9858b8f4bea89,subnet-0f61a613d17a9b44f"
+  "task_definition" = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-migrate:2"
+}
+url = "https://0iev4pwqdg.execute-api.ap-south-1.amazonaws.com"
+
+==> Checking the live version  (18:36:01)
+wanted bd93384, live bd93384

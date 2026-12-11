@@ -1,0 +1,47 @@
+# Smoke test, 2026-12-11 19:22:09 IST
+URL=https://2a9q2ifme0.execute-api.ap-south-1.amazonaws.com
+
+$ curl $URL/api/ready
+{"status":"ready","version":"dff4243"}
+[HTTP 200, 0.500963s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback"}
+{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":0,"created_at":"2026-12-11T13:52:10.000Z"}
+[HTTP 201, 0.202957s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Put MySQL in a private subnet"}
+{"id":2,"title":"Put MySQL in a private subnet","description":null,"completed":0,"created_at":"2026-12-11T13:52:10.000Z"}
+[HTTP 201, 0.120530s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Destroy it all when the demo ends"}
+{"id":3,"title":"Destroy it all when the demo ends","description":null,"completed":0,"created_at":"2026-12-11T13:52:10.000Z"}
+[HTTP 201, 0.114654s]
+
+$ curl -X PATCH $URL/api/tasks/1 -d {"completed":true}
+{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":1,"created_at":"2026-12-11T13:52:10.000Z"}
+[HTTP 200, 0.114109s]
+
+$ curl -X POST $URL/api/tasks -d {"title":""}
+{"error":"Title is required"}
+[HTTP 400, 0.104626s]
+
+$ curl $URL/api/tasks
+[{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":1,"created_at":"2026-12-11T13:52:10.000Z"},{"id":2,"title":"Put MySQL in a private subnet","description":null,"completed":0,"created_at":"2026-12-11T13:52:10.000Z"},{"id":3,"title":"Destroy it all when the demo ends","description":null,"completed":0,"created_at":"2026-12-11T13:52:10.000Z"}]
+[HTTP 200, 0.106365s]
+
+## Certificate
+subject=CN=*.execute-api.ap-south-1.amazonaws.com
+issuer=C=US, O=Amazon, CN=Amazon RSA 2048 S25
+
+## What can the internet reach? (everything here should be closed)
+The load balancer resolves to: 10.0.11.74 10.0.10.246
+closed  load balancer (internal-task-manager-1015493645.ap-south-1.elb.amazonaws.com:80)
+closed  database (task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com:3306)
+closed  container, nginx port (3.110.197.235:80)
+closed  container, API port (3.110.197.235:5003)
+closed  container, nginx port (13.201.78.121:80)
+closed  container, API port (13.201.78.121:5003)
+closed  container, nginx port (65.2.149.255:80)
+closed  container, API port (65.2.149.255:5003)
+closed  container, nginx port (3.108.217.194:80)
+closed  container, API port (3.108.217.194:5003)

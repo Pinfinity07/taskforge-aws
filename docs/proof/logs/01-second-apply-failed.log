@@ -1,0 +1,1016 @@
+
+==> Creating the image registry  (18:16:56)
+aws_ecr_repository.app["client"]: Refreshing state... [id=task-manager/client]
+aws_ecr_repository.app["server"]: Refreshing state... [id=task-manager/server]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+╷
+│ Warning: Resource targeting is in effect
+│ 
+│ You are creating a plan with the -target option, which means that the
+│ result of this plan may not represent all of the changes requested by the
+│ current configuration.
+│ 
+│ The -target option is not for routine use, and is provided only for
+│ exceptional situations such as recovering from errors or mistakes, or when
+│ Terraform specifically suggests to use it as part of an error message.
+╵
+╷
+│ Warning: Applied changes may be incomplete
+│ 
+│ The plan was created with the -target option in effect, so some changes
+│ requested in the configuration may have been ignored and the output values
+│ may not be fully updated. Run the following command to verify that no other
+│ changes are pending:
+│     terraform plan
+│ 
+│ Note that the -target option is not suitable for routine use, and is
+│ provided only for exceptional situations such as recovering from errors or
+│ mistakes, or when Terraform specifically suggests to use it as part of an
+│ error message.
+╵
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns = "task-manager-985702715.ap-south-1.elb.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server"
+}
+image_tag = "c2a5239"
+
+==> Pushing images tagged 279e8fa  (18:17:02)
+111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server:279e8fa
+111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:279e8fa
+
+==> Creating everything else  (18:17:13)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+data.aws_availability_zones.available: Reading...
+data.aws_iam_policy_document.ecs_tasks_assume: Reading...
+aws_cloudwatch_log_group.app["client"]: Refreshing state... [id=/ecs/task-manager/client]
+aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:ap-south-1:111122223333:task-manager-alarms]
+aws_cloudwatch_log_group.app["server"]: Refreshing state... [id=/ecs/task-manager/server]
+aws_ssm_parameter.app_db_password: Refreshing state... [id=/task-manager/db/app-password]
+aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Refreshing state... [id=sgr-0fc2db0111fb8a3f2]
+aws_cloudwatch_log_group.app["migrate"]: Refreshing state... [id=/ecs/task-manager/migrate]
+aws_vpc.main: Refreshing state... [id=vpc-06fd6451b34dc54ea]
+aws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:ap-south-1:111122223333:cluster/task-manager]
+data.aws_iam_policy_document.ecs_tasks_assume: Read complete after 0s [id=1077804475]
+aws_ecr_repository.app["server"]: Refreshing state... [id=task-manager/server]
+aws_ecr_repository.app["client"]: Refreshing state... [id=task-manager/client]
+aws_iam_role.migrate_execution: Refreshing state... [id=task-manager-migrate-execution]
+aws_iam_role.app_execution: Refreshing state... [id=task-manager-app-execution]
+data.aws_availability_zones.available: Read complete after 0s [id=ap-south-1]
+aws_ecr_lifecycle_policy.app["client"]: Refreshing state... [id=task-manager/client]
+aws_ecr_lifecycle_policy.app["server"]: Refreshing state... [id=task-manager/server]
+data.aws_iam_policy_document.read_app_password: Reading...
+data.aws_iam_policy_document.read_app_password: Read complete after 0s [id=2974810703]
+aws_lb_target_group.client: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-client/74131c5a8d4da1f4]
+aws_subnet.public["ap-south-1b"]: Refreshing state... [id=subnet-0f61a613d17a9b44f]
+aws_route_table.private: Refreshing state... [id=rtb-03ba8dfa398dbfc7e]
+aws_subnet.private["ap-south-1a"]: Refreshing state... [id=subnet-0083a393bd01f4f88]
+aws_lb_target_group.server: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-server/18a04e02f87bcc3c]
+aws_security_group.alb: Refreshing state... [id=sg-0f3a9267fbbad3fa3]
+aws_subnet.private["ap-south-1b"]: Refreshing state... [id=subnet-0d3aac81e18c28bf2]
+aws_internet_gateway.main: Refreshing state... [id=igw-092f8cd6db6c6674a]
+aws_subnet.public["ap-south-1a"]: Refreshing state... [id=subnet-046c9858b8f4bea89]
+aws_security_group.client: Refreshing state... [id=sg-055e51ef70e992f1c]
+aws_security_group.server: Refreshing state... [id=sg-042e70e9224d94270]
+aws_security_group.db: Refreshing state... [id=sg-0a6d7839d500d1ac6]
+aws_db_subnet_group.main: Refreshing state... [id=task-manager-db]
+aws_route_table_association.private["ap-south-1b"]: Refreshing state... [id=rtbassoc-0fcde1187da696f72]
+aws_route_table_association.private["ap-south-1a"]: Refreshing state... [id=rtbassoc-02f4c0d97d76f5dfb]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/66b25021790469e6]
+aws_route_table.public: Refreshing state... [id=rtb-04028f06f753df569]
+aws_vpc_security_group_egress_rule.alb_to_client: Refreshing state... [id=sgr-0c2178be21a1598f3]
+aws_vpc_security_group_egress_rule.client_https_out: Refreshing state... [id=sgr-0c01307a1c6199c23]
+aws_vpc_security_group_ingress_rule.client_from_alb: Refreshing state... [id=sgr-002db58f71c67d90a]
+aws_vpc_security_group_ingress_rule.server_from_alb: Refreshing state... [id=sgr-00a378502d8144b7a]
+aws_vpc_security_group_egress_rule.server_https_out: Refreshing state... [id=sgr-025b829f415e0d562]
+aws_vpc_security_group_egress_rule.alb_to_server: Refreshing state... [id=sgr-0df7bf8f255d2bec4]
+aws_vpc_security_group_egress_rule.server_to_db: Refreshing state... [id=sgr-09c522da22b539200]
+aws_vpc_security_group_ingress_rule.db_from_server: Refreshing state... [id=sgr-09f7d9249ee218ba7]
+aws_route_table_association.public["ap-south-1a"]: Refreshing state... [id=rtbassoc-0153bc6ed3654ee17]
+aws_route_table_association.public["ap-south-1b"]: Refreshing state... [id=rtbassoc-05905730cdcecd1d9]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/66b25021790469e6/5ed333e0f1051f7e]
+aws_lb_listener_rule.api: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/66b25021790469e6/5ed333e0f1051f7e/639a85fa7e947418]
+aws_iam_role_policy.migrate_app_password: Refreshing state... [id=task-manager-migrate-execution:read-app-db-password]
+aws_iam_role_policy.app_secrets: Refreshing state... [id=task-manager-app-execution:read-app-db-password]
+aws_iam_role_policy_attachment.execution["app"]: Refreshing state... [id=task-manager-app-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_iam_role_policy_attachment.execution["migrate"]: Refreshing state... [id=task-manager-migrate-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_ecs_task_definition.client: Refreshing state... [id=task-manager-client]
+aws_ecs_service.client: Refreshing state... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+-/+ destroy and then create replacement
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.read_master_secret will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "read_master_secret" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "secretsmanager:GetSecretValue",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+        }
+    }
+
+  # aws_apigatewayv2_api.main will be created
+  + resource "aws_apigatewayv2_api" "main" {
+      + api_endpoint                 = (known after apply)
+      + api_key_selection_expression = "$request.header.x-api-key"
+      + arn                          = (known after apply)
+      + execution_arn                = (known after apply)
+      + id                           = (known after apply)
+      + ip_address_type              = (known after apply)
+      + name                         = "task-manager"
+      + protocol_type                = "HTTP"
+      + region                       = "ap-south-1"
+      + route_selection_expression   = "$request.method $request.path"
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+    }
+
+  # aws_apigatewayv2_integration.alb will be created
+  + resource "aws_apigatewayv2_integration" "alb" {
+      + api_id                                    = (known after apply)
+      + connection_id                             = (known after apply)
+      + connection_type                           = "VPC_LINK"
+      + id                                        = (known after apply)
+      + integration_method                        = "ANY"
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "HTTP_PROXY"
+      + integration_uri                           = (known after apply)
+      + payload_format_version                    = "1.0"
+      + region                                    = "ap-south-1"
+      + timeout_milliseconds                      = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.default will be created
+  + resource "aws_apigatewayv2_route" "default" {
+      + api_id             = (known after apply)
+      + api_key_required   = false
+      + authorization_type = "NONE"
+      + id                 = (known after apply)
+      + region             = "ap-south-1"
+      + route_key          = "$default"
+      + target             = (known after apply)
+    }
+
+  # aws_apigatewayv2_stage.default will be created
+  + resource "aws_apigatewayv2_stage" "default" {
+      + api_id        = (known after apply)
+      + arn           = (known after apply)
+      + auto_deploy   = true
+      + deployment_id = (known after apply)
+      + execution_arn = (known after apply)
+      + id            = (known after apply)
+      + invoke_url    = (known after apply)
+      + name          = "$default"
+      + region        = "ap-south-1"
+      + tags_all      = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+
+      + default_route_settings {
+          + data_trace_enabled       = false
+          + detailed_metrics_enabled = false
+          + logging_level            = (known after apply)
+          + throttling_burst_limit   = 200
+          + throttling_rate_limit    = 100
+        }
+    }
+
+  # aws_apigatewayv2_vpc_link.main will be created
+  + resource "aws_apigatewayv2_vpc_link" "main" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "task-manager"
+      + region             = "ap-south-1"
+      + security_group_ids = (known after apply)
+      + subnet_ids         = [
+          + "subnet-0083a393bd01f4f88",
+          + "subnet-0d3aac81e18c28bf2",
+        ]
+      + tags_all           = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+    }
+
+  # aws_cloudwatch_dashboard.main will be created
+  + resource "aws_cloudwatch_dashboard" "main" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "task-manager"
+      + id             = (known after apply)
+      + region         = "ap-south-1"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["api-5xx"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "The API is returning errors"
+      + alarm_name                            = "task-manager-api-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["api-slow"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "95% of API requests should finish within a second"
+      + alarm_name                            = "task-manager-api-slow"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + extended_statistic                    = "p95"
+      + id                                    = (known after apply)
+      + metric_name                           = "TargetResponseTime"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["api-unhealthy-tasks"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "At least one API task is failing its health check"
+      + alarm_name                            = "task-manager-api-unhealthy-tasks"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["db-connections"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "Close to max_connections on db.t4g.micro (ADR 0008)"
+      + alarm_name                            = "task-manager-db-connections"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "task-manager-db"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "DatabaseConnections"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 45
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["db-cpu"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "Database CPU is high"
+      + alarm_name                            = "task-manager-db-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "task-manager-db"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.this["db-storage"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + alarm_description                     = "Under 2 GB of disk left"
+      + alarm_name                            = "task-manager-db-storage"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "task-manager-db"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 5
+      + id                                    = (known after apply)
+      + metric_name                           = "FreeStorageSpace"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:ap-south-1:111122223333:task-manager-alarms",
+        ]
+      + period                                = 60
+      + region                                = "ap-south-1"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + threshold                             = 2147483648
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_db_instance.main will be created
+  + resource "aws_db_instance" "main" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = true
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 1
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "task_manager"
+      + db_subnet_group_name                  = "task-manager-db"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "8.4"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "task-manager-db"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t4g.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + manage_master_user_password           = true
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + multi_tenant                          = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = (known after apply)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + region                                = "ap-south-1"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags_all                              = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "admin"
+      + vpc_security_group_ids                = [
+          + "sg-0a6d7839d500d1ac6",
+        ]
+    }
+
+  # aws_ecs_service.client will be updated in-place
+  ~ resource "aws_ecs_service" "client" {
+        id                                 = "arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client"
+        name                               = "client"
+        tags                               = {}
+      ~ task_definition                    = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client:1" -> (known after apply)
+        # (18 unchanged attributes hidden)
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # aws_ecs_service.server will be created
+  + resource "aws_ecs_service" "server" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = "arn:aws:ecs:ap-south-1:111122223333:cluster/task-manager"
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 2
+      + enable_ecs_managed_tags            = false
+      + enable_execute_command             = false
+      + health_check_grace_period_seconds  = 30
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "server"
+      + platform_version                   = (known after apply)
+      + propagate_tags                     = "SERVICE"
+      + region                             = "ap-south-1"
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = true
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + load_balancer {
+          + container_name   = "server"
+          + container_port   = 5003
+          + target_group_arn = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-server/18a04e02f87bcc3c"
+            # (1 unchanged attribute hidden)
+        }
+
+      + network_configuration {
+          + assign_public_ip = true
+          + security_groups  = [
+              + "sg-042e70e9224d94270",
+            ]
+          + subnets          = [
+              + "subnet-046c9858b8f4bea89",
+              + "subnet-0f61a613d17a9b44f",
+            ]
+        }
+    }
+
+  # aws_ecs_task_definition.client must be replaced
+-/+ resource "aws_ecs_task_definition" "client" {
+      ~ arn                      = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client:1" -> (known after apply)
+      ~ arn_without_revision     = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-client" -> (known after apply)
+      ~ container_definitions    = jsonencode(
+          ~ [
+              ~ {
+                  - environment      = []
+                  ~ image            = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:c2a5239" -> "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client:279e8fa"
+                  - mountPoints      = []
+                    name             = "client"
+                  ~ portMappings     = [
+                      ~ {
+                          - hostPort      = 80
+                            # (2 unchanged attributes hidden)
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                    # (2 unchanged attributes hidden)
+                },
+            ] # forces replacement
+        )
+      ~ enable_fault_injection   = false -> (known after apply)
+      ~ id                       = "task-manager-client" -> (known after apply)
+      ~ revision                 = 1 -> (known after apply)
+      - tags                     = {} -> null
+        # (13 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_ecs_task_definition.migrate will be created
+  + resource "aws_ecs_task_definition" "migrate" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::111122223333:role/task-manager-migrate-execution"
+      + family                   = "task-manager-migrate"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + region                   = "ap-south-1"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_ecs_task_definition.server will be created
+  + resource "aws_ecs_task_definition" "server" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "256"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::111122223333:role/task-manager-app-execution"
+      + family                   = "task-manager-server"
+      + id                       = (known after apply)
+      + memory                   = "512"
+      + network_mode             = "awsvpc"
+      + region                   = "ap-south-1"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = false
+      + tags_all                 = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "ARM64"
+          + operating_system_family = "LINUX"
+        }
+    }
+
+  # aws_iam_role_policy.migrate_master will be created
+  + resource "aws_iam_role_policy" "migrate_master" {
+      + id          = (known after apply)
+      + name        = "read-rds-master-secret"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = "task-manager-migrate-execution"
+    }
+
+  # aws_lb.main must be replaced
+-/+ resource "aws_lb" "main" {
+      ~ arn                                                          = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/66b25021790469e6" -> (known after apply)
+      ~ arn_suffix                                                   = "app/task-manager/66b25021790469e6" -> (known after apply)
+      ~ dns_name                                                     = "task-manager-985702715.ap-south-1.elb.amazonaws.com" -> (known after apply)
+      - enable_cross_zone_load_balancing                             = true -> null
+      ~ enable_prefix_for_ipv6_source_nat                            = "off" -> (known after apply)
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      ~ id                                                           = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/66b25021790469e6" -> (known after apply)
+      ~ internal                                                     = false -> true # forces replacement
+      ~ ip_address_type                                              = "ipv4" -> (known after apply)
+        name                                                         = "task-manager"
+      + name_prefix                                                  = (known after apply)
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      ~ subnets                                                      = [
+          - "subnet-046c9858b8f4bea89",
+          - "subnet-0f61a613d17a9b44f",
+          + "subnet-0083a393bd01f4f88",
+          + "subnet-0d3aac81e18c28bf2",
+        ]
+      - tags                                                         = {} -> null
+      ~ vpc_id                                                       = "vpc-06fd6451b34dc54ea" -> (known after apply)
+      ~ zone_id                                                      = "ZP97RAFLXTNZK" -> (known after apply)
+        # (17 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      ~ subnet_mapping (known after apply)
+      - subnet_mapping {
+          - subnet_id            = "subnet-046c9858b8f4bea89" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0f61a613d17a9b44f" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.http must be replaced
+-/+ resource "aws_lb_listener" "http" {
+      ~ arn                                                                   = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/66b25021790469e6/5ed333e0f1051f7e" -> (known after apply)
+      ~ id                                                                    = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/66b25021790469e6/5ed333e0f1051f7e" -> (known after apply)
+      ~ load_balancer_arn                                                     = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/66b25021790469e6" -> (known after apply) # forces replacement
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      ~ routing_http_response_server_enabled                                  = true -> (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      - tags                                                                  = {} -> null
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+        # (4 unchanged attributes hidden)
+
+      ~ default_action {
+          ~ order            = 1 -> (known after apply)
+            # (2 unchanged attributes hidden)
+        }
+
+      ~ mutual_authentication (known after apply)
+    }
+
+  # aws_lb_listener_rule.api must be replaced
+-/+ resource "aws_lb_listener_rule" "api" {
+      ~ arn          = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/66b25021790469e6/5ed333e0f1051f7e/639a85fa7e947418" -> (known after apply)
+      ~ id           = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/66b25021790469e6/5ed333e0f1051f7e/639a85fa7e947418" -> (known after apply)
+      ~ listener_arn = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/66b25021790469e6/5ed333e0f1051f7e" -> (known after apply) # forces replacement
+      - tags         = {} -> null
+        # (3 unchanged attributes hidden)
+
+      ~ action {
+          ~ order            = 1 -> (known after apply)
+            # (2 unchanged attributes hidden)
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_security_group.vpc_link will be created
+  + resource "aws_security_group" "vpc_link" {
+      + arn                    = (known after apply)
+      + description            = "API Gateway's way into the VPC: may only reach the ALB"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "task-manager-vpc-link"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-south-1"
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + vpc_id                 = "vpc-06fd6451b34dc54ea"
+    }
+
+  # aws_vpc_security_group_egress_rule.vpc_link_to_alb will be created
+  + resource "aws_vpc_security_group_egress_rule" "vpc_link_to_alb" {
+      + arn                          = (known after apply)
+      + description                  = "Forward to the ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = "sg-0f3a9267fbbad3fa3"
+      + region                       = "ap-south-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_from_cloudfront will be destroyed
+  # (because aws_vpc_security_group_ingress_rule.alb_from_cloudfront is not in configuration)
+  - resource "aws_vpc_security_group_ingress_rule" "alb_from_cloudfront" {
+      - arn                    = "arn:aws:ec2:ap-south-1:111122223333:security-group-rule/sgr-0fc2db0111fb8a3f2" -> null
+      - description            = "HTTP from CloudFront only" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0fc2db0111fb8a3f2" -> null
+      - ip_protocol            = "tcp" -> null
+      - prefix_list_id         = "pl-9aa247f3" -> null
+      - region                 = "ap-south-1" -> null
+      - security_group_id      = "sg-0f3a9267fbbad3fa3" -> null
+      - security_group_rule_id = "sgr-0fc2db0111fb8a3f2" -> null
+      - tags_all               = {
+          - "ManagedBy" = "terraform"
+          - "Project"   = "task-manager"
+          - "Stack"     = "main"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_from_vpc_link will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_from_vpc_link" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from API Gateway's VPC link only"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-south-1"
+      + security_group_id            = "sg-0f3a9267fbbad3fa3"
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + to_port                      = 80
+    }
+
+Plan: 24 to add, 1 to change, 5 to destroy.
+
+Changes to Outputs:
+  ~ alb_dns     = "task-manager-985702715.ap-south-1.elb.amazonaws.com" -> (known after apply)
+  + db_endpoint = (known after apply)
+  ~ image_tag   = "c2a5239" -> "279e8fa"
+  + migrate     = {
+      + cluster         = "task-manager"
+      + log_group       = "/ecs/task-manager/migrate"
+      + security_group  = "sg-042e70e9224d94270"
+      + subnets         = "subnet-046c9858b8f4bea89,subnet-0f61a613d17a9b44f"
+      + task_definition = (known after apply)
+    }
+  + url         = (known after apply)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Destroying... [id=sgr-0fc2db0111fb8a3f2]
+aws_ecs_task_definition.client: Destroying... [id=task-manager-client]
+aws_lb_listener_rule.api: Destroying... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/66b25021790469e6/5ed333e0f1051f7e/639a85fa7e947418]
+aws_security_group.vpc_link: Creating...
+aws_apigatewayv2_api.main: Creating...
+aws_db_instance.main: Creating...
+aws_ecs_task_definition.client: Destruction complete after 0s
+aws_ecs_task_definition.client: Creating...
+aws_lb_listener_rule.api: Destruction complete after 0s
+aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/66b25021790469e6/5ed333e0f1051f7e]
+aws_lb_listener.http: Destruction complete after 1s
+aws_lb.main: Destroying... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/66b25021790469e6]
+aws_ecs_task_definition.client: Creation complete after 1s [id=task-manager-client]
+aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Destruction complete after 1s
+aws_apigatewayv2_api.main: Creation complete after 2s [id=0iev4pwqdg]
+aws_apigatewayv2_stage.default: Creating...
+aws_apigatewayv2_stage.default: Creation complete after 0s [id=$default]
+aws_db_instance.main: Still creating... [00m10s elapsed]
+aws_lb.main: Still destroying... [id=arn:aws:elasticloadbalancing:ap-south-1...ncer/app/task-manager/66b25021790469e6, 00m10s elapsed]
+aws_lb.main: Destruction complete after 16s
+aws_lb.main: Creating...
+aws_db_instance.main: Still creating... [00m20s elapsed]
+aws_lb.main: Still creating... [00m10s elapsed]
+aws_db_instance.main: Still creating... [00m30s elapsed]
+aws_lb.main: Still creating... [00m20s elapsed]
+aws_db_instance.main: Still creating... [00m40s elapsed]
+aws_lb.main: Still creating... [00m30s elapsed]
+aws_db_instance.main: Still creating... [00m50s elapsed]
+aws_lb.main: Still creating... [00m40s elapsed]
+aws_db_instance.main: Still creating... [01m00s elapsed]
+aws_lb.main: Still creating... [00m50s elapsed]
+aws_db_instance.main: Still creating... [01m10s elapsed]
+aws_lb.main: Still creating... [01m00s elapsed]
+aws_db_instance.main: Still creating... [01m20s elapsed]
+aws_lb.main: Still creating... [01m10s elapsed]
+aws_db_instance.main: Still creating... [01m30s elapsed]
+aws_lb.main: Still creating... [01m20s elapsed]
+aws_db_instance.main: Still creating... [01m40s elapsed]
+aws_lb.main: Still creating... [01m30s elapsed]
+aws_db_instance.main: Still creating... [01m50s elapsed]
+aws_lb.main: Still creating... [01m40s elapsed]
+aws_db_instance.main: Still creating... [02m00s elapsed]
+aws_lb.main: Still creating... [01m50s elapsed]
+aws_db_instance.main: Still creating... [02m10s elapsed]
+aws_lb.main: Still creating... [02m00s elapsed]
+aws_db_instance.main: Still creating... [02m20s elapsed]
+aws_lb.main: Still creating... [02m10s elapsed]
+aws_db_instance.main: Still creating... [02m30s elapsed]
+aws_lb.main: Still creating... [02m20s elapsed]
+aws_db_instance.main: Still creating... [02m40s elapsed]
+aws_lb.main: Still creating... [02m30s elapsed]
+aws_db_instance.main: Still creating... [02m50s elapsed]
+aws_lb.main: Still creating... [02m40s elapsed]
+aws_db_instance.main: Still creating... [03m00s elapsed]
+aws_lb.main: Still creating... [02m50s elapsed]
+aws_db_instance.main: Still creating... [03m10s elapsed]
+aws_lb.main: Still creating... [03m00s elapsed]
+aws_lb.main: Creation complete after 3m2s [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/f1ea35a9c63af0e0]
+aws_lb_listener.http: Creating...
+aws_lb_listener.http: Creation complete after 0s [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/f1ea35a9c63af0e0/e8bf5d01d81f7f23]
+aws_lb_listener_rule.api: Creating...
+aws_ecs_service.client: Modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+aws_lb_listener_rule.api: Creation complete after 0s [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/f1ea35a9c63af0e0/e8bf5d01d81f7f23/43b915ddc36f9498]
+aws_db_instance.main: Still creating... [03m20s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m10s elapsed]
+aws_db_instance.main: Still creating... [03m30s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m20s elapsed]
+aws_db_instance.main: Still creating... [03m40s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m30s elapsed]
+aws_db_instance.main: Still creating... [03m50s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m40s elapsed]
+aws_db_instance.main: Still creating... [04m00s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 00m50s elapsed]
+aws_db_instance.main: Still creating... [04m10s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m00s elapsed]
+aws_db_instance.main: Still creating... [04m20s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m10s elapsed]
+aws_db_instance.main: Still creating... [04m30s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m20s elapsed]
+aws_db_instance.main: Still creating... [04m40s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m30s elapsed]
+aws_db_instance.main: Still creating... [04m50s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m40s elapsed]
+aws_db_instance.main: Still creating... [05m00s elapsed]
+aws_ecs_service.client: Still modifying... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client, 01m50s elapsed]
+aws_db_instance.main: Still creating... [05m10s elapsed]
+aws_ecs_service.client: Modifications complete after 1m59s [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+aws_db_instance.main: Still creating... [05m20s elapsed]
+aws_db_instance.main: Still creating... [05m30s elapsed]
+aws_db_instance.main: Still creating... [05m40s elapsed]
+aws_db_instance.main: Still creating... [05m50s elapsed]
+aws_db_instance.main: Still creating... [06m00s elapsed]
+aws_db_instance.main: Still creating... [06m10s elapsed]
+aws_db_instance.main: Still creating... [06m20s elapsed]
+aws_db_instance.main: Still creating... [06m30s elapsed]
+aws_db_instance.main: Still creating... [06m40s elapsed]
+aws_db_instance.main: Still creating... [06m50s elapsed]
+aws_db_instance.main: Still creating... [07m00s elapsed]
+aws_db_instance.main: Still creating... [07m10s elapsed]
+aws_db_instance.main: Still creating... [07m20s elapsed]
+aws_db_instance.main: Still creating... [07m30s elapsed]
+aws_db_instance.main: Still creating... [07m40s elapsed]
+aws_db_instance.main: Still creating... [07m50s elapsed]
+aws_db_instance.main: Creation complete after 7m52s [id=db-H6X4Z2WOIMFY6GK5FRAV7SKZVU]
+data.aws_iam_policy_document.read_master_secret: Reading...
+aws_cloudwatch_dashboard.main: Creating...
+data.aws_iam_policy_document.read_master_secret: Read complete after 0s [id=2122133872]
+aws_ecs_task_definition.migrate: Creating...
+aws_ecs_task_definition.server: Creating...
+aws_cloudwatch_metric_alarm.this["api-unhealthy-tasks"]: Creating...
+aws_cloudwatch_metric_alarm.this["db-connections"]: Creating...
+aws_cloudwatch_metric_alarm.this["db-cpu"]: Creating...
+aws_cloudwatch_metric_alarm.this["api-5xx"]: Creating...
+aws_cloudwatch_metric_alarm.this["db-storage"]: Creating...
+aws_cloudwatch_metric_alarm.this["api-slow"]: Creating...
+aws_iam_role_policy.migrate_master: Creating...
+aws_ecs_task_definition.migrate: Creation complete after 0s [id=task-manager-migrate]
+aws_ecs_task_definition.server: Creation complete after 0s [id=task-manager-server]
+aws_ecs_service.server: Creating...
+aws_cloudwatch_metric_alarm.this["api-slow"]: Creation complete after 0s [id=task-manager-api-slow]
+aws_cloudwatch_metric_alarm.this["api-5xx"]: Creation complete after 0s [id=task-manager-api-5xx]
+aws_cloudwatch_metric_alarm.this["db-cpu"]: Creation complete after 0s [id=task-manager-db-cpu]
+aws_cloudwatch_metric_alarm.this["db-storage"]: Creation complete after 0s [id=task-manager-db-storage]
+aws_cloudwatch_metric_alarm.this["api-unhealthy-tasks"]: Creation complete after 0s [id=task-manager-api-unhealthy-tasks]
+aws_cloudwatch_metric_alarm.this["db-connections"]: Creation complete after 0s [id=task-manager-db-connections]
+aws_cloudwatch_dashboard.main: Creation complete after 1s [id=task-manager]
+aws_iam_role_policy.migrate_master: Creation complete after 1s [id=task-manager-migrate-execution:read-rds-master-secret]
+aws_ecs_service.server: Still creating... [00m10s elapsed]
+aws_ecs_service.server: Still creating... [00m20s elapsed]
+aws_ecs_service.server: Still creating... [00m30s elapsed]
+aws_ecs_service.server: Still creating... [00m40s elapsed]
+aws_ecs_service.server: Still creating... [00m50s elapsed]
+aws_ecs_service.server: Still creating... [01m00s elapsed]
+aws_ecs_service.server: Still creating... [01m10s elapsed]
+aws_ecs_service.server: Creation complete after 1m18s [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server]
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+╷
+│ Error: creating Security Group (task-manager-vpc-link): operation error EC2: CreateSecurityGroup, https response error StatusCode: 400, RequestID: 2abc1cd7-3f1b-42d8-9481-32af832106f0, api error InvalidParameterValue: Invalid security group description. Valid descriptions are strings less than 256 characters from the following set:  a-zA-Z0-9. _-:/()#,@[]+=&;{}!$*
+│ 
+│   with aws_security_group.vpc_link,
+│   on apigateway.tf line 7, in resource "aws_security_group" "vpc_link":
+│    7: resource "aws_security_group" "vpc_link" {
+│ 
+╵

@@ -1,0 +1,15 @@
+
+==> Running migration task: node scripts/db-facts.js  (19:23:28)
+SELECT VERSION() AS version 
+   [{"version":"8.4.11"}]
+SHOW VARIABLES LIKE 'max_connections' 
+   [{"Variable_name":"max_connections","Value":"60"}]
+SHOW VARIABLES LIKE 'require_secure_transport' 
+   [{"Variable_name":"require_secure_transport","Value":"ON"}]
+SHOW STATUS LIKE 'Ssl_cipher' 
+   [{"Variable_name":"Ssl_cipher","Value":"TLS_AES_256_GCM_SHA384"}]
+SHOW GRANTS FOR task_app 
+   [{"Grants for task_app@%":"GRANT USAGE ON *.* TO `task_app`@`%`"},{"Grants for task_app@%":"GRANT SELECT, INSERT, UPDATE, DELETE ON `task_manager`.* TO `task_app`@`%`"}]
+SELECT user, COUNT(*) AS connections FROM information_schema.processlist GROUP BY user 
+   [{"user":"rdsadmin","connections":2},{"user":"admin","connections":1},{"user":"event_scheduler","connections":1},{"user":"task_app","connections":2}]
+Migration finished

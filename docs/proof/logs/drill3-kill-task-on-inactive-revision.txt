@@ -1,0 +1,32 @@
+# Kill one API container while the service runs an INACTIVE task definition revision
+18:44:54
+arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:02 running/pending: 1	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:08 running/pending: 1	1	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:14 running/pending: 1	1	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:20 running/pending: 1	1	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:27 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:33 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:39 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:45 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:51 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:45:57 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:03 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:09 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:15 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:22 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:28 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:34 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:40 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:46 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:52 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:46:58 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:47:04 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:47:10 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:47:17 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+18:47:23 running/pending: 2	0	arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-server:2
+2026-12-11T18:45:33.155000+05:30	(service server) has reached a steady state.
+2026-12-11T18:45:24.281000+05:30	(service server) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-server/18a04e02f87bcc3c)
+2026-12-11T18:45:05.004000+05:30	(service server) has started 1 tasks: (task a52b548381314bffb99e2ab1132b7126).
+2026-12-11T18:45:04.186000+05:30	(service server, taskSet ecs-svc/9741156639123769394) has begun draining connections on 1 tasks.
+2026-12-11T18:45:04.183000+05:30	(service server) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-server/18a04e02f87bcc3c)

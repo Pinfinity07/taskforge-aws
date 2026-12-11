@@ -1,0 +1,60 @@
+
+==> Undoing the last migration from bad-release (services stay on bd93384)  (18:51:18)
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+==> Running migration task: npx knex migrate:rollback  (18:51:28)
+Using environment: production
+Batch 2 rolled back: 1 migrations
+Migration finished
+Now ship a good release: scripts/deploy.sh
+18:52:16
+{"id":2,"title":"Put MySQL in a private subnet","description":null,"completed":1,"created_at":"2026-12-11T13:00:52.000Z"} [200]
+
+==> Migrating with bd93384 (services stay on bd93384)  (18:52:21)
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+==> Running migration task: npm run db:setup  (18:52:31)
+> server@1.0.0 db:setup
+> node scripts/create-app-user.js && knex migrate:latest
+Database user "task_app" is ready (SELECT, INSERT, UPDATE, DELETE only)
+Using environment: production
+Already up to date
+Migration finished
+
+==> Rolling out bd93384  (18:53:19)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns = "internal-task-manager-2131201970.ap-south-1.elb.amazonaws.com"
+db_endpoint = "task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server"
+}
+image_tag = "bd93384"
+migrate = {
+  "cluster" = "task-manager"
+  "log_group" = "/ecs/task-manager/migrate"
+  "security_group" = "sg-042e70e9224d94270"
+  "subnets" = "subnet-046c9858b8f4bea89,subnet-0f61a613d17a9b44f"
+  "task_definition" = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-migrate:6"
+}
+url = "https://0iev4pwqdg.execute-api.ap-south-1.amazonaws.com"
+
+==> Checking the live version  (18:53:28)
+wanted bd93384, live bd93384

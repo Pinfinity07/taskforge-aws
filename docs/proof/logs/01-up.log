@@ -1,0 +1,304 @@
+
+==> Creating the image registry  (18:26:47)
+aws_ecr_repository.app["client"]: Refreshing state... [id=task-manager/client]
+aws_ecr_repository.app["server"]: Refreshing state... [id=task-manager/server]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+╷
+│ Warning: Resource targeting is in effect
+│ 
+│ You are creating a plan with the -target option, which means that the
+│ result of this plan may not represent all of the changes requested by the
+│ current configuration.
+│ 
+│ The -target option is not for routine use, and is provided only for
+│ exceptional situations such as recovering from errors or mistakes, or when
+│ Terraform specifically suggests to use it as part of an error message.
+╵
+╷
+│ Warning: Applied changes may be incomplete
+│ 
+│ The plan was created with the -target option in effect, so some changes
+│ requested in the configuration may have been ignored and the output values
+│ may not be fully updated. Run the following command to verify that no other
+│ changes are pending:
+│     terraform plan
+│ 
+│ Note that the -target option is not suitable for routine use, and is
+│ provided only for exceptional situations such as recovering from errors or
+│ mistakes, or when Terraform specifically suggests to use it as part of an
+│ error message.
+╵
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns = "internal-task-manager-2131201970.ap-south-1.elb.amazonaws.com"
+db_endpoint = "task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server"
+}
+image_tag = "279e8fa"
+migrate = {
+  "cluster" = "task-manager"
+  "log_group" = "/ecs/task-manager/migrate"
+  "security_group" = "sg-042e70e9224d94270"
+  "subnets" = "subnet-046c9858b8f4bea89,subnet-0f61a613d17a9b44f"
+  "task_definition" = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-migrate:1"
+}
+url = "https://0iev4pwqdg.execute-api.ap-south-1.amazonaws.com"
+
+==> Pushing images tagged 279e8fa  (18:26:55)
+server:279e8fa is already in ECR
+client:279e8fa is already in ECR
+
+==> Creating everything else  (18:27:04)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+data.aws_availability_zones.available: Reading...
+aws_apigatewayv2_api.main: Refreshing state... [id=0iev4pwqdg]
+data.aws_iam_policy_document.ecs_tasks_assume: Reading...
+aws_sns_topic.alarms: Refreshing state... [id=arn:aws:sns:ap-south-1:111122223333:task-manager-alarms]
+aws_cloudwatch_log_group.app["migrate"]: Refreshing state... [id=/ecs/task-manager/migrate]
+aws_ssm_parameter.app_db_password: Refreshing state... [id=/task-manager/db/app-password]
+aws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:ap-south-1:111122223333:cluster/task-manager]
+aws_vpc.main: Refreshing state... [id=vpc-06fd6451b34dc54ea]
+aws_ecr_repository.app["server"]: Refreshing state... [id=task-manager/server]
+aws_ecr_repository.app["client"]: Refreshing state... [id=task-manager/client]
+data.aws_iam_policy_document.ecs_tasks_assume: Read complete after 0s [id=1077804475]
+aws_cloudwatch_log_group.app["server"]: Refreshing state... [id=/ecs/task-manager/server]
+aws_cloudwatch_log_group.app["client"]: Refreshing state... [id=/ecs/task-manager/client]
+aws_iam_role.app_execution: Refreshing state... [id=task-manager-app-execution]
+aws_iam_role.migrate_execution: Refreshing state... [id=task-manager-migrate-execution]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-south-1]
+aws_ecr_lifecycle_policy.app["client"]: Refreshing state... [id=task-manager/client]
+aws_ecr_lifecycle_policy.app["server"]: Refreshing state... [id=task-manager/server]
+aws_apigatewayv2_stage.default: Refreshing state... [id=$default]
+data.aws_iam_policy_document.read_app_password: Reading...
+data.aws_iam_policy_document.read_app_password: Read complete after 0s [id=2974810703]
+aws_subnet.public["ap-south-1b"]: Refreshing state... [id=subnet-0f61a613d17a9b44f]
+aws_subnet.private["ap-south-1b"]: Refreshing state... [id=subnet-0d3aac81e18c28bf2]
+aws_security_group.alb: Refreshing state... [id=sg-0f3a9267fbbad3fa3]
+aws_security_group.client: Refreshing state... [id=sg-055e51ef70e992f1c]
+aws_lb_target_group.client: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-client/74131c5a8d4da1f4]
+aws_subnet.private["ap-south-1a"]: Refreshing state... [id=subnet-0083a393bd01f4f88]
+aws_lb_target_group.server: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:targetgroup/task-manager-server/18a04e02f87bcc3c]
+aws_security_group.server: Refreshing state... [id=sg-042e70e9224d94270]
+aws_security_group.db: Refreshing state... [id=sg-0a6d7839d500d1ac6]
+aws_subnet.public["ap-south-1a"]: Refreshing state... [id=subnet-046c9858b8f4bea89]
+aws_internet_gateway.main: Refreshing state... [id=igw-092f8cd6db6c6674a]
+aws_route_table.private: Refreshing state... [id=rtb-03ba8dfa398dbfc7e]
+aws_vpc_security_group_egress_rule.client_https_out: Refreshing state... [id=sgr-0c01307a1c6199c23]
+aws_vpc_security_group_ingress_rule.client_from_alb: Refreshing state... [id=sgr-002db58f71c67d90a]
+aws_vpc_security_group_egress_rule.alb_to_client: Refreshing state... [id=sgr-0c2178be21a1598f3]
+aws_vpc_security_group_egress_rule.server_to_db: Refreshing state... [id=sgr-09c522da22b539200]
+aws_vpc_security_group_ingress_rule.db_from_server: Refreshing state... [id=sgr-09f7d9249ee218ba7]
+aws_vpc_security_group_ingress_rule.server_from_alb: Refreshing state... [id=sgr-00a378502d8144b7a]
+aws_vpc_security_group_egress_rule.alb_to_server: Refreshing state... [id=sgr-0df7bf8f255d2bec4]
+aws_vpc_security_group_egress_rule.server_https_out: Refreshing state... [id=sgr-025b829f415e0d562]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/task-manager/f1ea35a9c63af0e0]
+aws_db_subnet_group.main: Refreshing state... [id=task-manager-db]
+aws_route_table_association.private["ap-south-1b"]: Refreshing state... [id=rtbassoc-0fcde1187da696f72]
+aws_route_table_association.private["ap-south-1a"]: Refreshing state... [id=rtbassoc-02f4c0d97d76f5dfb]
+aws_route_table.public: Refreshing state... [id=rtb-04028f06f753df569]
+aws_route_table_association.public["ap-south-1a"]: Refreshing state... [id=rtbassoc-0153bc6ed3654ee17]
+aws_route_table_association.public["ap-south-1b"]: Refreshing state... [id=rtbassoc-05905730cdcecd1d9]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/f1ea35a9c63af0e0/e8bf5d01d81f7f23]
+aws_lb_listener_rule.api: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener-rule/app/task-manager/f1ea35a9c63af0e0/e8bf5d01d81f7f23/43b915ddc36f9498]
+aws_db_instance.main: Refreshing state... [id=db-H6X4Z2WOIMFY6GK5FRAV7SKZVU]
+data.aws_iam_policy_document.read_master_secret: Reading...
+aws_cloudwatch_dashboard.main: Refreshing state... [id=task-manager]
+data.aws_iam_policy_document.read_master_secret: Read complete after 0s [id=2122133872]
+aws_cloudwatch_metric_alarm.this["api-slow"]: Refreshing state... [id=task-manager-api-slow]
+aws_cloudwatch_metric_alarm.this["api-5xx"]: Refreshing state... [id=task-manager-api-5xx]
+aws_cloudwatch_metric_alarm.this["db-cpu"]: Refreshing state... [id=task-manager-db-cpu]
+aws_cloudwatch_metric_alarm.this["db-connections"]: Refreshing state... [id=task-manager-db-connections]
+aws_cloudwatch_metric_alarm.this["db-storage"]: Refreshing state... [id=task-manager-db-storage]
+aws_cloudwatch_metric_alarm.this["api-unhealthy-tasks"]: Refreshing state... [id=task-manager-api-unhealthy-tasks]
+aws_iam_role_policy.app_secrets: Refreshing state... [id=task-manager-app-execution:read-app-db-password]
+aws_ecs_task_definition.client: Refreshing state... [id=task-manager-client]
+aws_ecs_task_definition.server: Refreshing state... [id=task-manager-server]
+aws_iam_role_policy.migrate_master: Refreshing state... [id=task-manager-migrate-execution:read-rds-master-secret]
+aws_iam_role_policy.migrate_app_password: Refreshing state... [id=task-manager-migrate-execution:read-app-db-password]
+aws_ecs_task_definition.migrate: Refreshing state... [id=task-manager-migrate]
+aws_iam_role_policy_attachment.execution["migrate"]: Refreshing state... [id=task-manager-migrate-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_iam_role_policy_attachment.execution["app"]: Refreshing state... [id=task-manager-app-execution/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_ecs_service.client: Refreshing state... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/client]
+aws_ecs_service.server: Refreshing state... [id=arn:aws:ecs:ap-south-1:111122223333:service/task-manager/server]
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_apigatewayv2_integration.alb will be created
+  + resource "aws_apigatewayv2_integration" "alb" {
+      + api_id                                    = "0iev4pwqdg"
+      + connection_id                             = (known after apply)
+      + connection_type                           = "VPC_LINK"
+      + id                                        = (known after apply)
+      + integration_method                        = "ANY"
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "HTTP_PROXY"
+      + integration_uri                           = "arn:aws:elasticloadbalancing:ap-south-1:111122223333:listener/app/task-manager/f1ea35a9c63af0e0/e8bf5d01d81f7f23"
+      + payload_format_version                    = "1.0"
+      + region                                    = "ap-south-1"
+      + timeout_milliseconds                      = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.default will be created
+  + resource "aws_apigatewayv2_route" "default" {
+      + api_id             = "0iev4pwqdg"
+      + api_key_required   = false
+      + authorization_type = "NONE"
+      + id                 = (known after apply)
+      + region             = "ap-south-1"
+      + route_key          = "$default"
+      + target             = (known after apply)
+    }
+
+  # aws_apigatewayv2_vpc_link.main will be created
+  + resource "aws_apigatewayv2_vpc_link" "main" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "task-manager"
+      + region             = "ap-south-1"
+      + security_group_ids = (known after apply)
+      + subnet_ids         = [
+          + "subnet-0083a393bd01f4f88",
+          + "subnet-0d3aac81e18c28bf2",
+        ]
+      + tags_all           = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+    }
+
+  # aws_security_group.vpc_link will be created
+  + resource "aws_security_group" "vpc_link" {
+      + arn                    = (known after apply)
+      + description            = "API Gateway VPC link: may only reach the ALB"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "task-manager-vpc-link"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-south-1"
+      + revoke_rules_on_delete = false
+      + tags_all               = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + vpc_id                 = "vpc-06fd6451b34dc54ea"
+    }
+
+  # aws_vpc_security_group_egress_rule.vpc_link_to_alb will be created
+  + resource "aws_vpc_security_group_egress_rule" "vpc_link_to_alb" {
+      + arn                          = (known after apply)
+      + description                  = "Forward to the ALB"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = "sg-0f3a9267fbbad3fa3"
+      + region                       = "ap-south-1"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + to_port                      = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_from_vpc_link will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_from_vpc_link" {
+      + arn                          = (known after apply)
+      + description                  = "HTTP from the API Gateway VPC link only"
+      + from_port                    = 80
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-south-1"
+      + security_group_id            = "sg-0f3a9267fbbad3fa3"
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "ManagedBy" = "terraform"
+          + "Project"   = "task-manager"
+          + "Stack"     = "main"
+        }
+      + to_port                      = 80
+    }
+
+Plan: 6 to add, 0 to change, 0 to destroy.
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+aws_security_group.vpc_link: Creating...
+aws_security_group.vpc_link: Creation complete after 2s [id=sg-0db658c004cb87293]
+aws_apigatewayv2_vpc_link.main: Creating...
+aws_vpc_security_group_egress_rule.vpc_link_to_alb: Creating...
+aws_vpc_security_group_ingress_rule.alb_from_vpc_link: Creating...
+aws_vpc_security_group_ingress_rule.alb_from_vpc_link: Creation complete after 1s [id=sgr-070be38a65c567d5c]
+aws_vpc_security_group_egress_rule.vpc_link_to_alb: Creation complete after 1s [id=sgr-0ee41ae2347d6950d]
+aws_apigatewayv2_vpc_link.main: Still creating... [00m10s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [00m20s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [00m30s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [00m40s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [00m50s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m00s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m10s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m20s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m30s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m40s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [01m50s elapsed]
+aws_apigatewayv2_vpc_link.main: Still creating... [02m00s elapsed]
+aws_apigatewayv2_vpc_link.main: Creation complete after 2m5s [id=4wk5rl]
+aws_apigatewayv2_integration.alb: Creating...
+aws_apigatewayv2_integration.alb: Creation complete after 1s [id=h0upyk1]
+aws_apigatewayv2_route.default: Creating...
+aws_apigatewayv2_route.default: Creation complete after 0s [id=x9xh7yn]
+
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns = "internal-task-manager-2131201970.ap-south-1.elb.amazonaws.com"
+db_endpoint = "task-manager-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/task-manager/server"
+}
+image_tag = "279e8fa"
+migrate = {
+  "cluster" = "task-manager"
+  "log_group" = "/ecs/task-manager/migrate"
+  "security_group" = "sg-042e70e9224d94270"
+  "subnets" = "subnet-046c9858b8f4bea89,subnet-0f61a613d17a9b44f"
+  "task_definition" = "arn:aws:ecs:ap-south-1:111122223333:task-definition/task-manager-migrate:1"
+}
+url = "https://0iev4pwqdg.execute-api.ap-south-1.amazonaws.com"
+
+==> Running migration task: npm run db:setup  (18:29:25)
+> server@1.0.0 db:setup
+> node scripts/create-app-user.js && knex migrate:latest
+Database user "task_app" is ready (SELECT, INSERT, UPDATE, DELETE only)
+Using environment: production
+Batch 1 run: 1 migrations
+Migration finished
+
+==> Up  (18:30:13)
+https://0iev4pwqdg.execute-api.ap-south-1.amazonaws.com
+scripts/up.sh 279e8fa  15.41s user 4.35s system 9% cpu 3:28.55 total

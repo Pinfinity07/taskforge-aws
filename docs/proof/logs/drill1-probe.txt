@@ -1,0 +1,7 @@
+2627 requests in 330s
+  read    1314 sent     0 failed   p50 33ms  p95 45ms
+  write    657 sent     0 failed   p50 38ms  p95 51ms
+  page     328 sent     0 failed   p50 31ms  p95 40ms
+  ready    328 sent     0 failed   p50 34ms  p95 45ms
+  version 279e8fa answered from 1.3s to 211.2s
+  version bd93384 answered from 133.8s to 329.6s

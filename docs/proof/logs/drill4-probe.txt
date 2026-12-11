@@ -1,0 +1,6 @@
+1908 requests in 240s
+  read     955 sent    54 failed (500, from 25.7s to 39.0s)  p50 35ms  p95 44ms
+  write    477 sent    27 failed (500, from 25.7s to 38.7s)  p50 41ms  p95 57ms
+  page     238 sent     0 failed   p50 31ms  p95 39ms
+  ready    238 sent    14 failed (503, from 25.7s to 38.7s)  p50 35ms  p95 43ms
+  version bd93384 answered from 1.4s to 239.5s

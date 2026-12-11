@@ -1,0 +1,6 @@
+8600 requests in 1080s
+  read    4300 sent     0 failed   p50 33ms  p95 41ms
+  write   2150 sent  1563 failed (500, from 32.6s to 817.2s)  p50 37ms  p95 48ms
+  page    1075 sent     0 failed   p50 31ms  p95 38ms
+  ready   1075 sent     0 failed   p50 32ms  p95 41ms
+  version bd93384 answered from 1.5s to 1080.3s
