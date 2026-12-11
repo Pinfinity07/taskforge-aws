@@ -2,7 +2,14 @@
 # Release a new version: push images -> migrate -> rolling update -> check what is really running.
 source "$(dirname "$0")/common.sh"
 NEW="${1:-$(git -C "$ROOT" rev-parse --short HEAD)}"
-OLD="$(tf output -raw image_tag)"
+
+# Ask ECS what is running, not Terraform. After a rollback Terraform still records the
+# version it tried to deploy, so trusting it would re-ship the broken one right here.
+running_tag() {
+  aws ecs describe-task-definition --query 'taskDefinition.containerDefinitions[0].image' --output text --task-definition \
+    "$(aws ecs describe-services --cluster task-manager --services "$1" --query 'services[0].taskDefinition' --output text)" | sed 's/.*://'
+}
+OLD="$(running_tag server)"
 
 [ -n "${SKIP_PUSH:-}" ] || "$ROOT/scripts/push-images.sh" "$NEW"
 

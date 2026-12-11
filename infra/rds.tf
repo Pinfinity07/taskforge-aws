@@ -11,6 +11,18 @@ resource "aws_db_subnet_group" "main" {
   subnet_ids = [for s in aws_subnet.private : s.id]
 }
 
+# RDS leaves this OFF by default on 8.4 (I checked), so a client could still connect
+# without encryption. Turn it into a rule instead of relying on the app's settings.
+resource "aws_db_parameter_group" "main" {
+  name   = "${var.project}-mysql84"
+  family = "mysql8.4"
+
+  parameter {
+    name  = "require_secure_transport"
+    value = "1"
+  }
+}
+
 resource "aws_db_instance" "main" {
   identifier = "${var.project}-db"
 
@@ -28,6 +40,8 @@ resource "aws_db_instance" "main" {
   # RDS generates the master password, stores it in Secrets Manager and can rotate it.
   # Terraform never sees it, so it never lands in the state file (ADR 0005).
   manage_master_user_password = true
+
+  parameter_group_name = aws_db_parameter_group.main.name
 
   # Network: private subnets only, and only the API's security group may connect.
   db_subnet_group_name   = aws_db_subnet_group.main.name
