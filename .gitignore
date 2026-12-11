@@ -11,3 +11,10 @@ node_modules/
 dist/
 *.log
 .DS_Store
+
+# Recorded results are part of the project
+!docs/proof/logs/*.log
+
+# Early planning notes, replaced by README.md and docs/
+/PLAN.md
+/STATUS.md

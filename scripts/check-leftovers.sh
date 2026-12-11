@@ -15,6 +15,8 @@ check "RDS instances"           aws rds describe-db-instances --query 'DBInstanc
 check "RDS snapshots"           aws rds describe-db-snapshots --snapshot-type manual --query 'DBSnapshots[].DBSnapshotIdentifier'
 check "RDS automated backups"   aws rds describe-db-instance-automated-backups --query 'DBInstanceAutomatedBackups[].DBInstanceIdentifier'
 check "Load balancers"          aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'
+check "API Gateways"            aws apigatewayv2 get-apis --query 'Items[].Name'
+check "VPC links"               aws apigatewayv2 get-vpc-links --query 'Items[].Name'
 check "ECS clusters"            aws ecs list-clusters --query 'clusterArns'
 check "ECR repositories"        aws ecr describe-repositories --query 'repositories[].repositoryName'
 check "CloudFront"              aws cloudfront list-distributions --query 'DistributionList.Items[].Id'
