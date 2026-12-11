@@ -1,0 +1,64 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c1f24;
+  --muted: #6a7280;
+  --border: #e3e6ea;
+  --control-border: #c2c7cf;
+  --accent: #2f6fde;
+  --accent-hover: #2560c4;
+  --accent-soft: rgba(47, 111, 222, 0.12);
+  --danger: #c93a3a;
+  --danger-soft: rgba(201, 58, 58, 0.1);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --radius: 10px;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  font: 16px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --surface: #1a1d23;
+    --text: #e8eaed;
+    --muted: #9aa1ac;
+    --border: #2b3038;
+    --control-border: #4b525d;
+    --accent: #5b8ff0;
+    --accent-hover: #7aa5f4;
+    --accent-soft: rgba(91, 143, 240, 0.16);
+    --danger: #f07171;
+    --danger-soft: rgba(240, 113, 113, 0.12);
+    --shadow: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}

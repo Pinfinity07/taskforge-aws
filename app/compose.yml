@@ -1,0 +1,46 @@
+# Runs the same images as AWS, locally: docker compose up --build  ->  http://localhost:8080
+# Same split of database users too: migrate runs as root, the API as a DML-only user.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: local-root
+      MYSQL_DATABASE: task_manager
+    ports: ["3308:3306"]
+    healthcheck:
+      # TCP, not the socket: MySQL's first-run setup server answers on the socket
+      # before the real one is listening.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-plocal-root"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build: ./server
+    command: npm run db:setup
+    environment: &db
+      NODE_ENV: production
+      DB_HOST: mysql
+      DB_NAME: task_manager
+      DB_USER: root
+      DB_PASSWORD: local-root
+      APP_DB_USER: task_app
+      APP_DB_PASSWORD: local-app
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  server:
+    build: ./server
+    environment:
+      <<: *db
+      DB_USER: task_app
+      DB_PASSWORD: local-app
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  client:
+    build:
+      context: ./client
+      args: { NGINX_CONF: nginx.local.conf }
+    ports: ["8080:80"]
+    depends_on:
+      server: { condition: service_healthy }
