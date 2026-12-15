@@ -1,0 +1,97 @@
+
+==> Destroying everything  (12:58:36)
+aws_ecs_task_definition.migrate: Destruction complete after 1s
+aws_ecr_lifecycle_policy.app["server"]: Destruction complete after 1s
+aws_cloudwatch_metric_alarm.this["api-slow"]: Destruction complete after 1s
+aws_cloudwatch_metric_alarm.this["db-storage"]: Destruction complete after 1s
+aws_apigatewayv2_stage.default: Destruction complete after 1s
+aws_cloudwatch_metric_alarm.this["db-connections"]: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.this["db-cpu"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.db_from_server: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.server_to_db: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.alb_to_server: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.alb_to_client: Destruction complete after 1s
+aws_cloudwatch_metric_alarm.this["api-5xx"]: Destruction complete after 0s
+aws_route_table_association.public["ap-south-1a"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.client_from_alb: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.server_https_out: Destruction complete after 0s
+aws_apigatewayv2_route.default: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.client_https_out: Destruction complete after 0s
+aws_ecr_lifecycle_policy.app["client"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.alb_from_vpc_link: Destruction complete after 0s
+aws_route_table_association.private["ap-south-1a"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.vpc_link_to_alb: Destruction complete after 0s
+aws_cloudwatch_dashboard.main: Destruction complete after 0s
+aws_cloudwatch_metric_alarm.this["api-unhealthy-tasks"]: Destruction complete after 0s
+aws_apigatewayv2_integration.alb: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.server_from_alb: Destruction complete after 0s
+aws_route_table_association.private["ap-south-1b"]: Destruction complete after 0s
+aws_route_table_association.public["ap-south-1b"]: Destruction complete after 0s
+aws_iam_role_policy.migrate_app_password: Destruction complete after 1s
+aws_sns_topic.alarms: Destruction complete after 0s
+aws_iam_role_policy.migrate_master: Destruction complete after 1s
+aws_route_table.private: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 1s
+aws_apigatewayv2_api.main: Destruction complete after 1s
+aws_apigatewayv2_vpc_link.main: Destruction complete after 8s
+aws_security_group.vpc_link: Destruction complete after 1s
+aws_internet_gateway.main: Destruction complete after 1m41s
+aws_ecs_service.client: Destruction complete after 3m20s
+aws_ecs_service.server: Destruction complete after 3m20s
+aws_ecs_task_definition.server: Destruction complete after 0s
+aws_ecs_task_definition.client: Destruction complete after 0s
+aws_ecs_cluster.main: Destruction complete after 0s
+aws_lb_listener_rule.api: Destruction complete after 0s
+aws_ecr_repository.app["server"]: Destruction complete after 1s
+aws_ecr_repository.app["client"]: Destruction complete after 1s
+aws_subnet.public["ap-south-1b"]: Destruction complete after 1s
+aws_subnet.public["ap-south-1a"]: Destruction complete after 1s
+aws_security_group.client: Destruction complete after 1s
+aws_security_group.server: Destruction complete after 1s
+aws_lb_target_group.server: Destruction complete after 0s
+aws_cloudwatch_log_group.app["migrate"]: Destruction complete after 0s
+aws_cloudwatch_log_group.app["server"]: Destruction complete after 0s
+aws_lb_listener.http: Destruction complete after 0s
+aws_iam_role_policy_attachment.execution["migrate"]: Destruction complete after 1s
+aws_iam_role_policy.app_secrets: Destruction complete after 1s
+aws_cloudwatch_log_group.app["client"]: Destruction complete after 0s
+aws_iam_role_policy_attachment.execution["app"]: Destruction complete after 1s
+aws_lb_target_group.client: Destruction complete after 0s
+aws_ssm_parameter.app_db_password: Destruction complete after 1s
+aws_iam_role.migrate_execution: Destruction complete after 1s
+aws_iam_role.app_execution: Destruction complete after 1s
+aws_lb.main: Destruction complete after 17s
+aws_security_group.alb: Destruction complete after 0s
+aws_db_instance.main: Destruction complete after 1m52s
+aws_db_parameter_group.main: Destruction complete after 1s
+aws_db_subnet_group.main: Destruction complete after 1s
+aws_subnet.private["ap-south-1b"]: Destruction complete after 0s
+aws_subnet.private["ap-south-1a"]: Destruction complete after 0s
+aws_security_group.db: Destruction complete after 1s
+aws_vpc.main: Destruction complete after 1s
+Destroy complete! Resources: 69 destroyed.
+
+==> Looking for leftovers in ap-south-1  (13:04:03)
+clean  Terraform state
+clean  RDS instances
+clean  RDS snapshots
+clean  RDS automated backups
+clean  Load balancers
+clean  API Gateways
+clean  VPC links
+clean  ECS clusters
+clean  ECR repositories
+clean  CloudFront
+clean  Secrets Manager
+clean  SSM parameters
+clean  Log groups
+clean  CloudWatch alarms
+clean  NAT gateways
+clean  Elastic IPs
+clean  Network interfaces
+clean  EC2 instances
+clean  EBS volumes
+clean  VPCs (non-default)
+
+Nothing left.
+scripts/down.sh  20.97s user 4.98s system 7% cpu 5:50.73 total

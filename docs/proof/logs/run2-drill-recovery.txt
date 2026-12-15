@@ -1,0 +1,59 @@
+
+==> Undoing the last migration from bad-release (services stay on 2da4193)  (12:50:41)
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+==> Running migration task: npx knex migrate:rollback  (12:50:56)
+Using environment: production
+Batch 2 rolled back: 1 migrations
+Migration finished
+Now ship a good release: scripts/deploy.sh
+migration undone 12:51:46
+
+==> Migrating with 2da4193 (services stay on 2da4193)  (12:51:49)
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+==> Running migration task: npm run db:setup  (12:52:02)
+> server@1.0.0 db:setup
+> node scripts/create-app-user.js && knex migrate:latest
+Database user "task_app" is ready (SELECT, INSERT, UPDATE, DELETE only)
+Using environment: production
+Already up to date
+Migration finished
+
+==> Rolling out 2da4193  (12:52:52)
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+ephemeral.random_password.app_db: Opening...
+ephemeral.random_password.app_db: Opening complete after 0s
+ephemeral.random_password.app_db: Closing...
+ephemeral.random_password.app_db: Closing complete after 0s
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_dns = "internal-taskforge-837911699.ap-south-1.elb.amazonaws.com"
+db_endpoint = "taskforge-db.clkoym88aes1.ap-south-1.rds.amazonaws.com"
+ecr = {
+  "client" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/taskforge/client"
+  "server" = "111122223333.dkr.ecr.ap-south-1.amazonaws.com/taskforge/server"
+}
+image_tag = "2da4193"
+migrate = {
+  "cluster" = "taskforge"
+  "log_group" = "/ecs/taskforge/migrate"
+  "security_group" = "sg-0c3f4fc605c835e48"
+  "subnets" = "subnet-0f1529672e6dc1f37,subnet-0f6c5aaaca05b1053"
+  "task_definition" = "arn:aws:ecs:ap-south-1:111122223333:task-definition/taskforge-migrate:5"
+}
+url = "https://yw3fogbkxe.execute-api.ap-south-1.amazonaws.com"
+
+==> Checking the live version  (12:53:02)
+wanted 2da4193, live 2da4193

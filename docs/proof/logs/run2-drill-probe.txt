@@ -1,0 +1,6 @@
+8585 requests in 1080s
+  read    4293 sent     0 failed   p50 44ms  p95 239ms
+  write   2146 sent  1178 failed (500, from 48.1s to 640.8s)  p50 48ms  p95 251ms
+  page    1073 sent     0 failed   p50 43ms  p95 236ms
+  ready   1073 sent     0 failed   p50 44ms  p95 247ms
+  version 2da4193 answered from 1.4s to 1080.0s

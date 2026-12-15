@@ -1,0 +1,47 @@
+# Smoke test, 2026-12-15 12:38:26 IST
+URL=https://yw3fogbkxe.execute-api.ap-south-1.amazonaws.com
+
+$ curl $URL/api/ready
+{"status":"ready","version":"2da4193"}
+[HTTP 200, 0.484056s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback"}
+{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":0,"created_at":"2026-12-15T07:08:26.000Z"}
+[HTTP 201, 0.313423s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Put MySQL in a private subnet"}
+{"id":2,"title":"Put MySQL in a private subnet","description":null,"completed":0,"created_at":"2026-12-15T07:08:27.000Z"}
+[HTTP 201, 0.236391s]
+
+$ curl -X POST $URL/api/tasks -d {"title":"Destroy it all when the demo ends"}
+{"id":3,"title":"Destroy it all when the demo ends","description":null,"completed":0,"created_at":"2026-12-15T07:08:27.000Z"}
+[HTTP 201, 0.236330s]
+
+$ curl -X PATCH $URL/api/tasks/1 -d {"completed":true}
+{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":1,"created_at":"2026-12-15T07:08:26.000Z"}
+[HTTP 200, 0.147330s]
+
+$ curl -X POST $URL/api/tasks -d {"title":""}
+{"error":"Title is required"}
+[HTTP 400, 0.325079s]
+
+$ curl $URL/api/tasks
+[{"id":1,"title":"Deploy to ECS Fargate","description":"Two AZs, rolling deploys, automatic rollback","completed":1,"created_at":"2026-12-15T07:08:26.000Z"},{"id":2,"title":"Put MySQL in a private subnet","description":null,"completed":0,"created_at":"2026-12-15T07:08:27.000Z"},{"id":3,"title":"Destroy it all when the demo ends","description":null,"completed":0,"created_at":"2026-12-15T07:08:27.000Z"}]
+[HTTP 200, 0.122637s]
+
+## Certificate
+subject=CN=*.execute-api.ap-south-1.amazonaws.com
+issuer=C=US, O=Amazon, CN=Amazon RSA 2048 S25
+
+## What can the internet reach? (everything here should be closed)
+The load balancer resolves to: 10.0.10.216 10.0.11.81
+closed  load balancer (internal-taskforge-837911699.ap-south-1.elb.amazonaws.com:80)
+closed  database (taskforge-db.clkoym88aes1.ap-south-1.rds.amazonaws.com:3306)
+closed  container, nginx port (3.7.71.235:80)
+closed  container, API port (3.7.71.235:5003)
+closed  container, nginx port (13.207.176.254:80)
+closed  container, API port (13.207.176.254:5003)
+closed  container, nginx port (13.232.249.186:80)
+closed  container, API port (13.232.249.186:5003)
+closed  container, nginx port (13.201.129.150:80)
+closed  container, API port (13.201.129.150:5003)

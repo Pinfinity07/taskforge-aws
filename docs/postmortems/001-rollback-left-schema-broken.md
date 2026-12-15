@@ -24,6 +24,8 @@ I expected ECS to catch the second problem and put everything back. It did catch
 
 ![ECS console: rolled back because the circuit breaker threshold was exceeded](../proof/screenshots/ecs-circuit-breaker-rollback.png)
 
+**It's repeatable.** I rebuilt everything on 15 December and shipped the same release again, and it failed the same way: the breaker tripped after 3 failed containers, the good version was refused with the same error, and saves were down for 10 minutes (1,178 of 2,146 failed) against 0 of 4,293 reads. I knew the fix this time, so it was shorter. The screenshots here are from that run.
+
 ## What I didn't expect
 **1. The rollback covers code, not the database.** I knew this in theory ([ADR 0004](../decisions/0004-deploys-rolling-expand-contract.md)). What I hadn't thought through is that the outage starts when the *migration* runs, not when the new containers do, so the circuit breaker can't prevent it however fast it is.
 
@@ -31,9 +33,11 @@ I expected ECS to catch the second problem and put everything back. It did catch
 
 **3. Everything looked healthy.** `/api/health` and `/api/ready` returned 200, and 4,300 of 4,300 reads succeeded. Worse, the list was silently *wrong*: with `completed` missing from the response, finished tasks showed up as unfinished. Only the 5xx alarm noticed.
 
-| What users saw | What noticed |
-|---|---|
-| ![App showing "Failed to update task"](../proof/screenshots/app-broken-after-rollback.png) | ![CloudWatch 5xx alarm firing](../proof/screenshots/cloudwatch-alarm-firing.png) |
+**What users saw:**
+![App showing "Failed to update task"](../proof/screenshots/app-broken-after-rollback.png)
+
+**What noticed:**
+![CloudWatch 5xx alarm firing](../proof/screenshots/cloudwatch-alarm-firing.png)
 
 **4. Only half the app rolled back.** Each ECS service rolls back on its own. The nginx service's new version was fine, so it stayed on the bad release while the API went back.
 
@@ -45,4 +49,4 @@ I expected ECS to catch the second problem and put everything back. It did catch
 - The real prevention is expand/contract: a migration must work with the version already running. Nothing here enforces that yet. A CI job that runs the *previous* version's tests against the *new* schema would.
 
 ## Evidence
-[Traffic recording](../proof/logs/drill2-bad-release.csv) (8,600 requests) · [summary](../proof/logs/drill2-probe.txt) · [deploy log](../proof/logs/drill2-deploy.txt) · [refused fix](../proof/logs/drill2-hotfix-attempt.txt) · [recovery](../proof/logs/drill2-recovery.txt)
+[Traffic recording](../proof/logs/drill2-bad-release.csv) (8,600 requests) · [summary](../proof/logs/drill2-probe.txt) · [deploy log](../proof/logs/drill2-deploy.txt) · [refused fix](../proof/logs/drill2-hotfix-attempt.txt) · [recovery](../proof/logs/drill2-recovery.txt) · [second run](../proof/README.md)

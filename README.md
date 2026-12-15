@@ -53,7 +53,7 @@ scripts/deploy.sh      # ship the current commit
 scripts/down.sh        # delete everything, then check that nothing is left
 ```
 
-Everything is named `taskforge-*`. The recorded logs and screenshots show the earlier name, `task-manager`.
+Everything is named `taskforge-*`. The older logs show its first name, `task-manager`.
 
 **Locally**, without AWS: `docker compose -f app/compose.yml up --build`, then open http://localhost:8080.
 
